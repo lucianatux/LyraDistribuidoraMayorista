@@ -764,6 +764,9 @@
         allProducts = data.map(cleanProduct).filter(function (p) {
           return p.nombre && p.precio > 0;
         });
+        allProducts.sort(function (a, b) {
+          return a.nombre.localeCompare(b.nombre, "es", { sensitivity: "base" });
+        });
         filtered = allProducts.slice();
         document.getElementById("fileDrop").style.display = "none";
         document.getElementById("toolbar-wrap").style.display = "block";
